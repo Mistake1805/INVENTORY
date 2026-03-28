@@ -1,0 +1,337 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  /* 💎 Crypto Neon Green Palette */
+  --bg-main: #0A0A0A;           /* Pure Black */
+  --bg-sidebar: #111111;        /* Dark Carbon */
+  --card-bg: #1A1A1A;           /* Matte Black */
+  
+  --primary: #00FF88;           /* Neon Lime */
+  --primary-hover: #00FF99;
+  --secondary: #00D4AA;         /* Teal Accent */
+  
+  --text-main: #FFFFFF;         /* Pure White */
+  --text-muted: #B3B3B3;        /* Silver Mute */
+  --border-color: rgba(0, 255, 136, 0.3); 
+  
+  --success: #00FF88;
+  --warning: #FFD23F;
+  --danger: #FF4757;
+  
+  --shadow: 0 20px 50px rgba(0, 255, 136, 0.2);
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  
+  /* Neon Pulse Timing */
+  --transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- Layout --- */
+.app-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 280px;
+  background-color: var(--bg-sidebar);
+  border-right: 1px solid var(--border-color);
+  padding: 2.5rem 1.5rem;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+}
+
+.sidebar h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  background: linear-gradient(to right, #818cf8, #c084fc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 3rem;
+  letter-spacing: -0.05em;
+}
+
+.sidebar ul { list-style: none; }
+
+.sidebar a {
+  display: flex;
+  align-items: center;
+  padding: 0.8rem 1rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  border-radius: var(--radius-md);
+  margin-bottom: 0.5rem;
+  transition: var(--transition);
+  font-weight: 500;
+}
+
+.sidebar a:hover {
+  background: rgba(255, 255, 255, 0.03);
+  color: white;
+  transform: translateX(4px);
+}
+
+.sidebar a.active {
+  background: rgba(99, 102, 241, 0.1);
+  color: var(--primary);
+  border: 1px solid rgba(99, 102, 241, 0.2);
+}
+
+.content {
+  flex: 1;
+  padding: 3rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* --- Search Bar --- */
+.search-bar {
+  width: 100%;
+  max-width: 500px;
+  background: var(--bg-sidebar);
+  border: 1px solid var(--border-color);
+  color: white;
+  padding: 0.8rem 1.2rem;
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  margin-bottom: 2.5rem;
+  transition: var(--transition);
+}
+
+.search-bar:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+}
+
+/* --- Metrics Grid --- */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3.5rem;
+}
+
+.metric-card {
+  background: var(--card-bg);
+  padding: 1.8rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  transition: var(--transition);
+}
+
+.metric-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+
+.metric-card h4 {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.metric-card .value {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-top: 0.5rem;
+  color: white;
+}
+
+/* --- Inventory Cards --- */
+.inventory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  border: 1px solid var(--border-color);
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.card:hover {
+  box-shadow: var(--shadow);
+  border-color: #475569;
+}
+
+.card-header h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: white;
+}
+
+.category-tag {
+  font-size: 0.7rem;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 4px 10px;
+  border-radius: 99px;
+  color: var(--text-muted);
+}
+
+.stock-info {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 1.5rem 0;
+}
+
+.stock-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+/* Conditional Alert Styles */
+.low-stock { border-left: 4px solid var(--warning); }
+.out-of-stock { border-left: 4px solid var(--danger); }
+
+.badge {
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.badge.warning { background: rgba(245, 158, 11, 0.1); color: var(--warning); }
+.badge.danger { background: rgba(244, 63, 94, 0.1); color: var(--danger); }
+
+/* --- Buttons --- */
+.card-actions {
+  display: flex;
+  gap: 10px;
+}
+
+button {
+  flex: 1;
+  padding: 0.7rem;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-add {
+  background: var(--primary);
+  color: white;
+}
+
+.btn-add:hover {
+  background: var(--primary-hover);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+.btn-remove {
+  background: transparent;
+  border-color: var(--border-color);
+  color: var(--text-main);
+}
+
+.btn-remove:hover:not(:disabled) {
+  background: rgba(244, 63, 94, 0.1);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.btn-remove:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* Smooth Loader */
+.loader {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+  font-weight: 500;
+  color: var(--primary);
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+/* --- Page Header Update --- */
+.page-header {
+  margin-bottom: 2.5rem; /* This creates the gap you need */
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-color); /* Optional: adds a subtle divider line */
+}
+
+.page-header h1 {
+  font-size: 2.25rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: white;
+}
+
+/* --- Dashboard Section Spacing --- */
+.dashboard-section h2 {
+  margin-bottom: 1.5rem;
+  font-size: 1.25rem;
+  color: var(--text-muted);
+}
+/* --- Global Header Spacing Fix --- */
+.page-header {
+  margin-bottom: 3.5rem; /* Pushes the boxes further down */
+  padding-top: 1rem;     /* Optional: Adds space above the text too */
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.page-header h1 {
+  font-size: 2.5rem;      /* Larger, more professional size */
+  font-weight: 800;
+  color: white;
+  letter-spacing: -0.025em;
+  margin: 0;             /* Reset default margins to control spacing strictly via header */
+}
+/* App.css */
+.category-section {
+  margin-bottom: 4rem; /* Significant gap between different groups */
+}
+
+.category-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border-color);
+  display: inline-block;
+  min-width: 200px;
+}
+
+.no-results {
+  color: var(--text-muted);
+  text-align: center;
+  padding: 4rem;
+  font-size: 1.1rem;
+}
